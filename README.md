@@ -27,7 +27,7 @@ Os exemplos abaixo usam a final da Copa do Mundo de 2022, Argentina x França (m
    ```
    pip install -r requirements.txt
    ```
-4. Crie uma chave gratuita em console.groq.com, copie o arquivo `.env.example` para `.env` e coloque a chave nele:
+4. Crie uma chave gratuita em console.groq.com e coloque a chave em: `.env` 
    ```
    GROQ_API_KEY=sua_chave_aqui
    ```
