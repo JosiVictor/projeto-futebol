@@ -50,15 +50,16 @@ def match_summary(pedido: PedidoResumo):
     texto = resumir_partida(pedido.match_id)
     return {"match_id": pedido.match_id, "resumo": texto}
 
-
 @app.post("/player_profile", response_model=RespostaJogador)
 def player_profile(pedido: PedidoJogador):
-    eventos = buscar_partida(pedido.match_id)
+    try:
+        eventos = buscar_partida(pedido.match_id)
+    except Exception:
+        raise HTTPException(status_code=404, detail="Partida não encontrada")
     perfil = perfil_jogador(eventos, pedido.nome)
     if perfil is None:
         raise HTTPException(status_code=404, detail="Jogador não encontrado nessa partida")
     return perfil
-
 
 @app.post("/narration", response_model=RespostaNarracao)
 def narration(pedido: PedidoNarracao):
