@@ -1,9 +1,12 @@
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from dados import buscar_partida
 from resumo import resumir_partida
 from jogador import perfil_jogador
+from narracao import narrar_partida
 
 app = FastAPI(title="Análise de Partidas de Futebol")
 
@@ -31,6 +34,17 @@ class RespostaJogador(BaseModel):
     minutos_jogados: int
 
 
+class PedidoNarracao(BaseModel):
+    match_id: int
+    estilo: Literal["formal", "humoristico", "tecnico"]
+
+
+class RespostaNarracao(BaseModel):
+    match_id: int
+    estilo: str
+    narracao: str
+
+
 @app.post("/match_summary", response_model=RespostaResumo)
 def match_summary(pedido: PedidoResumo):
     texto = resumir_partida(pedido.match_id)
@@ -44,3 +58,9 @@ def player_profile(pedido: PedidoJogador):
     if perfil is None:
         raise HTTPException(status_code=404, detail="Jogador não encontrado nessa partida")
     return perfil
+
+
+@app.post("/narration", response_model=RespostaNarracao)
+def narration(pedido: PedidoNarracao):
+    texto = narrar_partida(pedido.match_id, pedido.estilo)
+    return {"match_id": pedido.match_id, "estilo": pedido.estilo, "narracao": texto}

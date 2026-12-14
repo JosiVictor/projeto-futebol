@@ -25,6 +25,7 @@ def resumir_partida(match_id):
         "Conte os fatos na ordem dos minutos. "
         "Não invente nada e não cite outros times além dos que aparecem na lista. "
         "Use o placar informado em cada gol e não faça contas por conta própria. "
+        "O tempo normal termina aos 90 minutos. Lances entre 91 e 120 minutos foram na prorrogação. "
         "Use só estas informações:\n" + texto_eventos
     )
     resposta = cliente.chat.completions.create(
